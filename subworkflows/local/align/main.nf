@@ -2,7 +2,7 @@
 include { MINIMAP2_INDEX  } from '../../../modules/nf-core/minimap2/index/main'
 include { MINIMAP2_ALIGN } from '../../../modules/nf-core/minimap2/align/main'
 include { WINNOWMAP_ALIGN } from '../../../modules/local/winnowmap/main'
-include { SAMTOOLS_VIEW  } from '../../../modules/nf-core/samtools/view/main.nf'
+include { SAMTOOLS_VIEW as SAMTOOLS_FILTER_TARGETS } from '../../../modules/nf-core/samtools/view/main.nf'
 workflow ALIGN {
 
     take:
@@ -77,7 +77,7 @@ workflow ALIGN {
         // SAMTOOLS_VIEW with filtering + indexing
         index_format = 'bai'    // Create BAI index automatically!
 
-        SAMTOOLS_VIEW(
+        SAMTOOLS_FILTER_TARGETS(
             ch_view_input,
             ch_fasta,
             [],
@@ -85,10 +85,10 @@ workflow ALIGN {
         )
 
         // Output is filtered BAM + BAI in one step!
-        ch_final_bam = SAMTOOLS_VIEW.out.bam
-        ch_final_bai = SAMTOOLS_VIEW.out.bai
+        ch_final_bam = SAMTOOLS_FILTER_TARGETS.out.bam
+        ch_final_bai = SAMTOOLS_FILTER_TARGETS.out.bai
 
-        ch_versions = ch_versions.mix(SAMTOOLS_VIEW.out.versions)
+        ch_versions = ch_versions.mix(SAMTOOLS_FILTER_TARGETS.out.versions)
 
     } else {
 
