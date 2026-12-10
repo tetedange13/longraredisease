@@ -113,7 +113,7 @@ workflow CALL_SV {
     // ========================================
 
         SVIM_ALIGNMENT(input, fasta)
-        BCFTOOLS_SORT_SVIM(SVIM_ALIGNMENT.out.vcf.map{ meta, vcf -> [ meta, vcf, [] ]})
+        BCFTOOLS_SORT_SVIM(SVIM_ALIGNMENT.out.vcf.map{ meta, vcf -> [ meta, vcf ]})
         // 'SUPPORT>=2' defined in conf
         BCFTOOLS_FILTER_SVIM (BCFTOOLS_SORT_SVIM.out.vcf.map{ meta, vcf -> [ meta, vcf, [] ]})
 
